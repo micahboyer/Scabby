@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enter the 3 Codes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --border: #1f2937;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #020617, #0f172a);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .title {
+      color: #86efac;
+      text-shadow: 0 0 12px rgba(134, 239, 172, 0.35);
+      letter-spacing: 0.02em;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid #374151;
+      background: #0b1220;
+      color: var(--text);
+      text-align: center;
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      outline: none;
+    }
+
+    input.orange { border-color: orange; }
+    input.green { border-color: #22c55e; }
+    input.violet { border-color: violet; }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+    }
+
+    .shamrocks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shamrock {
+      position: absolute;
+      top: -10%;
+      font-size: 1.4rem;
+      opacity: 0.18;
+      animation: fall linear infinite;
+    }
+
+    .shamrock:nth-child(1) { left: 8%; animation-duration: 12s; animation-delay: 0s; }
+    .shamrock:nth-child(2) { left: 22%; animation-duration: 15s; animation-delay: 2s; }
+    .shamrock:nth-child(3) { left: 38%; animation-duration: 11s; animation-delay: 5s; }
+    .shamrock:nth-child(4) { left: 54%; animation-duration: 14s; animation-delay: 1s; }
+    .shamrock:nth-child(5) { left: 71%; animation-duration: 13s; animation-delay: 4s; }
+    .shamrock:nth-child(6) { left: 87%; animation-duration: 16s; animation-delay: 3s; }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg);
+      }
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+
+    .status.error { color: var(--bad); }
+    .status.success { color: var(--good); }
+
+    .message {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="shamrocks" aria-hidden="true">
+    <span class="shamrock">☘️</span>
+    <span class="shamrock">☘️</span>
+    <span class="shamrock">☘️</span>
+    <span class="shamrock">☘️</span>
+    <span class="shamrock">☘️</span>
+    <span class="shamrock">☘️</span>
+  </div>
+  <main class="card">
+    <h1 class="title">Scabby's last clue</h1>
+    <p>Enter all three 3-digit codes to reveal the leprechaun's final message.</p>
+
+    <div class="row">
+      <div>
+        <label for="code1">Orange Code</label>
+        <input class="orange" id="code1" inputmode="numeric" maxlength="3" placeholder="000" />
+      </div>
+      <div>
+        <label for="code2">Green Code</label>
+        <input class="green" id="code2" inputmode="numeric" maxlength="3" placeholder="000" />
+      </div>
+      <div>
+        <label for="code3">Violet Code</label>
+        <input class="violet" id="code3" inputmode="numeric" maxlength="3" placeholder="000" />
+      </div>
+    </div>
+
+    <button id="unlockBtn">Unlock Message</button>
+    <div id="status" class="status"></div>
+    <div id="message" class="message"></div>
+    <div class="hint">Edit the codes and message directly in the HTML before publishing.</div>
+  </main>
+
+  <script>
+    // CHANGE THESE VALUES BEFORE SHARING THE PAGE
+    const CORRECT_CODES = ["724", "204", "975"];
+    const SECRET_MESSAGE = `My treasure! You’ll find it at last,
+In the closet where brooms are amassed,
+And for all your great guessing,
+I’ll leave you this blessing:
+May your St Paddy’s Day be a blast!`;
+
+    const inputs = [
+      document.getElementById("code1"),
+      document.getElementById("code2"),
+      document.getElementById("code3")
+    ];
+    const statusEl = document.getElementById("status");
+    const messageEl = document.getElementById("message");
+    const button = document.getElementById("unlockBtn");
+
+    inputs.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(0, 3);
+        if (input.value.length === 3 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+    });
+
+    function unlock() {
+      const entered = inputs.map(input => input.value);
+
+      if (entered.some(code => code.length !== 3)) {
+        statusEl.textContent = "Each code must be exactly 3 digits.";
+        statusEl.className = "status error";
+        messageEl.style.display = "none";
+        return;
+      }
+
+      const isCorrect = entered.every((code, i) => code === CORRECT_CODES[i]);
+
+      if (isCorrect) {
+        statusEl.textContent = "You did it!";
+        statusEl.className = "status success";
+        messageEl.textContent = SECRET_MESSAGE;
+        messageEl.style.display = "block";
+      } else {
+        statusEl.textContent = "Tee hee! I’ve still got you puzzled! One or more codes are incorrect.";
+        statusEl.className = "status error";
+        messageEl.style.display = "none";
+      }
+    }
+
+    button.addEventListener("click", unlock);
+    inputs.forEach(input => {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") unlock();
+      });
+    });
+  </script>
+</body>
+</html>
